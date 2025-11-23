@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Марсианские пейзажи{% endblock %}
+{% block content %}
+<h2>Марсианские пейзажи</h2>
+<div id="marsCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="https://png.pngtree.com/background/20250105/original/pngtree-breathtaking-martian-landscape-panorama-of-the-mars-sunrise-and-sunset-above-picture-image_13302477.jpg" class="d-block w-100" alt="Пейзаж 1">
+        </div>
+        <div class="carousel-item">
+            <img src="https://masterpiecer-images.s3.yandex.net/be0ff0da2a2711ee8074ba66eda5e6af:upscaled" class="d-block w-100" alt="Пейзаж 2">
+        </div>
+        <div class="carousel-item">
+            <img src="https://i.pinimg.com/originals/72/cb/e3/72cbe31328dc80466f83d72d15e299fc.jpg" class="d-block w-100" alt="Пейзаж 3">
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#marsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#marsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+{% endblock %}

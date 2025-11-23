@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Загрузка фото{% endblock %}
+{% block content %}
+<h2>Загрузка фото для {{ nickname }}</h2>
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Выберите файл</label>
+        <input type="file" class="form-control" name="file" accept="image/*" required>
+    </div>
+    <button type="submit" class="btn btn-success">Загрузить</button>
+</form>
+{% if filename %}
+<div class="mt-4">
+    <h3>Ваше фото:</h3>
+    <img src="{{ url_for('static', filename='uploads/' + filename) }}" class="img-fluid" alt="Фото участника">
+</div>
+{% endif %}
+{% endblock %}

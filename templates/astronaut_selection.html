@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Отбор астронавтов{% endblock %}
+{% block content %}
+<h2>Анкета претендента</h2>
+<h3>на участие в миссии</h3>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Фамилия</label>
+        <input type="text" class="form-control" name="surname" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Имя</label>
+        <input type="text" class="form-control" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Образование</label>
+        <input type="text" class="form-control" name="education" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Основная профессия</label>
+        <select class="form-select" name="profession" required>
+            {% for prof in professions %}
+            <option value="{{ prof }}">{{ prof }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Пол</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sex" value="male" required>
+            <label class="form-check-label">Мужской</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sex" value="female" required>
+            <label class="form-check-label">Женский</label>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Мотивация</label>
+        <textarea class="form-control" name="motivation" rows="3" required></textarea>
+    </div>
+    <div class="mb-3 form-check">
+        <input class="form-check-input" type="checkbox" name="stay_on_mars" value="yes" required>
+        <label class="form-check-label">Готовы остаться на Марсе?</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}
